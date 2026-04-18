@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    display: flex;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+}
+
+.sidebar h2 {
+    margin-bottom: 20px;
+}
+
+.sidebar button {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border: none;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sidebar button:hover {
+    background: rgba(255,255,255,0.4);
+}
+
+/* MAIN */
+.main {
+    flex: 1;
+    padding: 20px;
+}
+
+/* GLASS CARD */
+.card {
+    background: rgba(255,255,255,0.1);
+    padding: 20px;
+    margin: 10px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+    animation: fadeIn 0.5s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* FLEX */
+.row {
+    display: flex;
+}
+
+/* SEARCH */
+input {
+    padding: 10px;
+    margin-bottom: 10px;
+    width: 200px;
+}
+
+/* USERS LIST */
+.user-item {
+    margin: 5px 0;
+    padding: 10px;
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+}
+
+/* BUTTON */
+.delete-btn {
+    background: red;
+    border: none;
+    color: white;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>👑 Admin</h2>
+    <button onclick="loadDashboard()"><i class="fas fa-chart-line"></i> Dashboard</button>
+    <button onclick="showUsers()"><i class="fas fa-users"></i> Users</button>
+    <button onclick="showFAQ()"><i class="fas fa-book"></i> FAQs</button>
+    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+    
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main-content">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard">
+        <h1>Dashboard</h1>
+
+        <div class="row">
+            <div class="card">
+                👥 Users
+                <h2 id="users">0</h2>
+            </div>
+
+            <div class="card">
+                💬 Chats
+                <h2 id="chats">0</h2>
+            </div>
+        </div>
+
+        <div class="card">
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="card">
+            <canvas id="lineChart"></canvas>
+        </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="users-section" style="display:none;">
+        <h1>Users</h1>
+
+        <input type="text" id="search" placeholder="Search user..." onkeyup="searchUsers()">
+
+        <div id="user-list"></div>
+    </div>
+
+</div>
+
+
+<!-- FAQ SECTION -->
+<div id="faq-section" style="display:none;">
+    <h1>FAQs</h1>
+
+    <input type="text" id="faq-q" placeholder="Question">
+    <input type="text" id="faq-a" placeholder="Answer">
+
+    <button onclick="addFAQ()">Add FAQ</button>
+
+    <div id="faq-list"></div>
+</div>
+
+<script>
+    // const API_URL = "http://127.0.0.1:5000";
+
+// 🔐 PROTECT ADMIN PAGE
+if (localStorage.getItem("role") !== "admin") {
+    window.location.href = "login.html";
+}
+
+// 📊 LOAD DASHBOARD
+async function loadDashboard() {
+    document.getElementById("dashboard").style.display = "block";
+    document.getElementById("users-section").style.display = "none";
+
+    // let res = await fetch("http://127.0.0.1:5000/stats");
+    // let res = await fetch(`${API_URL}/stats`);
+    fetch("/stats");
+    let data = await res.json();
+
+    document.getElementById("users").innerText = data.users;
+    document.getElementById("chats").innerText = data.chats;
+
+    createBarChart(data);
+    loadLineChart();
+}
+
+// 📊 BAR CHART
+function createBarChart(data) {
+    new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+            labels: ["Users", "Chats"],
+            datasets: [{
+                label: "Stats",
+                data: [data.users, data.chats]
+            }]
+        }
+    });
+}
+
+// 📈 LINE CHART (CHAT GROWTH)
+async function loadLineChart() {
+    // let res = await fetch("http://127.0.0.1:5000/chat_stats");
+    // let res = await fetch(`${API_URL}/chat_stats`);
+    fetch("/chat_stats");
+    let data = await res.json();
+
+    let labels = data.map(d => d[0]);
+    let values = data.map(d => d[1]);
+
+    new Chart(document.getElementById("lineChart"), {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [{
+                label: "Chat Growth",
+                data: values
+            }]
+        }
+    });
+}
+
+// 👥 SHOW USERS
+function showUsers() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("users-section").style.display = "block";
+
+    loadUsers();
+}
+
+// 👥 LOAD USERS
+let allUsers = [];
+
+async function loadUsers() {
+    // let res = await fetch("http://127.0.0.1:5000/users");
+    // let res = await fetch(`${API_URL}/users`);
+    fetch("/users");
+    let users = await res.json();
+
+    allUsers = users;
+    displayUsers(users);
+}
+
+// 🔍 SEARCH USERS
+function searchUsers() {
+    let value = document.getElementById("search").value.toLowerCase();
+
+    let filtered = allUsers.filter(user =>
+        user[0].toLowerCase().includes(value)
+    );
+
+    displayUsers(filtered);
+}
+
+// 🧾 DISPLAY USERS
+function displayUsers(users) {
+    let html = "";
+
+    users.forEach(user => {
+        html += `
+            <div class="user-item">
+                ${user[0]} (${user[1]})
+                <button class="delete-btn" onclick="deleteUser('${user[0]}')">Delete</button>
+            </div>
+        `;
+    });
+
+    document.getElementById("user-list").innerHTML = html;
+}
+
+// 🗑 DELETE USER
+async function deleteUser(username) {
+    // await fetch(`http://127.0.0.1:5000/delete_user/${username}`, {
+    // await fetch(`${API_URL}/delete_user/${username}`, {
+    await fetch(`/delete_user/${username}`, {
+        method: "DELETE"
+    });
+
+    loadUsers();
+}
+
+// 🚪 LOGOUT
+function logout() {
+    localStorage.clear();
+    window.location.href = "login.html";
+}
+
+// 🚀 INITIAL LOAD
+loadDashboard();
+
+
+// SHOW FAQ PANEL
+function showFAQ() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("users-section").style.display = "none";
+    document.getElementById("faq-section").style.display = "block";
+
+    loadFAQs();
+}
+
+// LOAD FAQs
+async function loadFAQs() {
+    // let res = await fetch("http://127.0.0.1:5000/faqs");
+    // let res = await fetch(`${API_URL}/faqs`);
+    fetch("/faqs");
+    let data = await res.json();
+
+    let html = "";
+
+    data.forEach(faq => {
+        html += `
+        <div class="user-item">
+            <b>${faq[0]}</b> - ${faq[1]}
+            <button onclick="deleteFAQ('${faq[0]}')">Delete</button>
+        </div>
+        `;
+    });
+
+    document.getElementById("faq-list").innerHTML = html;
+}
+
+// ADD FAQ
+async function addFAQ() {
+    let q = document.getElementById("faq-q").value;
+    let a = document.getElementById("faq-a").value;
+
+    // await fetch("http://127.0.0.1:5000/add_faq", {
+    // await fetch(`${API_URL}/add_faq`, {
+    await fetch("/add_faq", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: q, answer: a})
+    });
+
+    loadFAQs();
+}
+
+// DELETE FAQ
+async function deleteFAQ(q) {
+    // await fetch(`http://127.0.0.1:5000/delete_faq/${q}`, {
+    // await fetch(`${API_URL}/delete_faq/${q}`, {
+    await fetch(`/delete_faq/${q}`, {
+        method: "DELETE"
+    });
+
+    loadFAQs();
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>College Helpdesk Chatbot</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="style.css">
+
+<script>
+/* ✅ APPLY DARK MODE BEFORE RENDER (NO BLINK) */
+if (localStorage.getItem("mode") === "true") {
+    document.documentElement.classList.add("dark");
+}
+</script>
+
+<script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@1/index.js"></script>
+</head>
+
+<body>
+
+<!-- 🎥 Video Background -->
+<video autoplay muted loop id="bg-video">
+    <source src="https://cdn.coverr.co/videos/coverr-cherry-blossom-flowers-1566/1080p.mp4">
+</video>
+
+<canvas id="particles"></canvas>
+
+<div class="emoji-overlay">🌸 💖 🌼 ✨ 🌷 🌺 💕 🌈 🌹 💫</div>
+
+<button id="toggle-mode" class="toggle-btn">🌙</button>
+
+<div class="flex items-center justify-center min-h-screen p-4">
+
+<div class="chat-container">
+
+    <div class="chat-header">🎓 College Helpdesk</div>
+
+    <div id="chat-box" class="chat-box"></div>
+
+    <div class="input-area">
+
+        <div class="input-wrapper">
+            <button class="emoji-btn" onclick="toggleEmoji()">😊</button>
+            <input type="text" id="user-input" placeholder="Ask something..." />
+        </div>
+
+        <button onclick="startVoice()">🎤</button>
+        <button onclick="speakLastMessage()">🔊</button>
+        <button onclick="deleteHistory()">🗑️</button>
+        <button onclick="sendMessage()">➤</button>
+
+    </div>
+
+    <!-- 👤 USER GREETING (TOP LEFT) -->
+    <div id="user-greeting">Hi ❤️ User</div>
+     
+
+    <emoji-picker id="emoji-picker" style="display:none;"></emoji-picker>
+
+</div>
+
+ <!-- 🚪 LOGOUT BUTTON (BOTTOM RIGHT) -->
+    <button id="logout-btn">Logout</button>
+
+</div>
+
+<!-- ✅ VOICE STATUS (CLEAN VERSION) -->
+<div id="voice-status">
+   🎤 Speak now...
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

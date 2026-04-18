@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: linear-gradient(135deg, #3e2723, #6d4c41);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            display: flex;
+            width: 600px;
+            height: 300px;
+            background: #fff;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* LEFT SIDE */
+        .left {
+            width: 50%;
+            background: #5d4037;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* RIGHT SIDE */
+        .right {
+            width: 50%;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        input {
+            margin-bottom: 15px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            outline: none;
+        }
+
+        /* BUTTON STYLE (SQUARE) */
+        button {
+            padding: 10px;
+            margin-top: 5px;
+            border: none;
+            cursor: pointer;
+            background: #5d4037;
+            color: white;
+            font-weight: bold;
+            border-radius: 0; /* 🔥 square */
+        }
+
+        button:hover {
+            background: #3e2723;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <div class="left">
+        Welcome
+    </div>
+
+    <div class="right">
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+        <button onclick="register()">Register</button>
+    </div>
+    <div id="popup" class="popup"></div>
+
+</div>
+
+<script>
+    // const API_URL = "http://127.0.0.1:5000";
+    
+
+function showPopup(message) {
+    let popup = document.getElementById("popup");
+    popup.innerText = message;
+    popup.style.display = "block";
+
+    setTimeout(() => {
+        popup.style.display = "none";
+    }, 2000);
+}
+
+async function login() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    showPopup("Logging in...");
+
+    // let res = await fetch("http://127.0.0.1:5000/login", {
+    // let res = await fetch(`${API_URL}/login`, {
+    fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username, password})
+    });
+
+    let data = await res.json();
+
+    console.log(data);
+
+    if (data.status === "success") {
+
+        localStorage.setItem("username", username);
+        localStorage.setItem("role", data.role);
+
+        showPopup("Login successful ✅");
+
+        setTimeout(() => {
+            if (data.role === "admin") {
+                window.location.href = "admin.html";
+            } else {
+                window.location.href = "index.html";
+            }
+        }, 1000);
+
+    } else {
+        showPopup("Invalid username or password ❌");
+    }
+}
+
+// SIMPLE REGISTER (you will connect backend next)
+async function register() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+
+    // let res = await fetch("http://127.0.0.1:5000/register", {
+    // let res = await fetch(`${API_URL}/register`, {
+    fetch("/register", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username, password})
+    });
+
+    let data = await res.json();
+
+    if (data.status === "success") {
+        showPopup("🎉 Registered successfully!");
+    } else {
+        showPopup("User already exists ❌");
+    }
+}
+</script>
+
+</body>
+</html>

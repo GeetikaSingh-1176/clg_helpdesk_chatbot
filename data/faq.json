@@ -1,0 +1,313 @@
+[
+  {
+    "question": "What courses are offered?",
+    "answer": "Mata Gujri College offers BCA, BBA, BA, BCom, MSc and other programs.",
+    "variations": [
+      "Which courses are available?",
+      "Tell me about courses",
+      "Courses kya kya hain?",
+      "College mein kaunse courses hain?"
+    ]
+  },
+  {
+    "question": "What is BCA?",
+    "answer": "BCA is a 3-year undergraduate course focused on computer applications and programming.",
+    "variations": [
+      "Explain BCA program",
+      "BCA course details",
+      "BCA di detail dasso",
+      "BCA kya hota hai"
+    ]
+  },
+  {
+    "question": "What is BCA fee?",
+    "answer": "BCA fee is approximately ₹25,000 per year.",
+    "variations": [
+      "BCA fee structure",
+      "BCA di fees kinni hai",
+      "Tell me fee of BCA",
+      "BCA ki fees kya hai"
+    ]
+  },
+  {
+    "question": "What is BBA fee?",
+    "answer": "BBA fee is around ₹20,000 to ₹30,000 per year.",
+    "variations": [
+      "BBA di fees kinni hai",
+      "BBA fee details",
+      "BBA ki fees kya hai"
+    ]
+  },
+  {
+    "question": "Where is the college located?",
+    "answer": "Mata Gujri College is located in Fatehgarh Sahib, Punjab.",
+    "variations": [
+      "College location",
+      "College kithe hai",
+      "College kaha hai",
+      "Location batao"
+    ]
+  },
+  {
+    "question": "Is hostel available?",
+    "answer": "Yes, hostel facility is available with rooms, mess, and security.",
+    "variations": [
+      "Hostel mil janda hai",
+      "Is there hostel",
+      "Hostel facility details"
+    ]
+  },
+  {
+    "question": "Is transport available?",
+    "answer": "Yes, the college provides bus/transport facility.",
+    "variations": [
+      "Bus facility hai",
+      "Transport available hai",
+      "College bus hai kya"
+    ]
+  },
+  {
+    "question": "Is parking available?",
+    "answer": "Yes, parking facility is available inside campus.",
+    "variations": [
+      "Parking hai",
+      "Vehicle parking mil di hai",
+      "Car parking hai kya"
+    ]
+  },
+  {
+    "question": "What are college timings?",
+    "answer": "College timing is usually 9 AM to 3 PM.",
+    "variations": [
+      "Timing ki hai",
+      "College kado start hunda",
+      "College time kya hai"
+    ]
+  },
+  {
+    "question": "What is admission process?",
+    "answer": "You can apply online or visit the college campus for admission.",
+    "variations": [
+      "Admission kiven hunda hai",
+      "How to apply",
+      "Online admission possible"
+    ]
+  },
+  {
+    "question": "What documents are required?",
+    "answer": "Marksheet, ID proof, and passport-size photos are required.",
+    "variations": [
+      "Kehde documents chahide",
+      "Documents needed",
+      "Admission ke liye kya chahiye"
+    ]
+  },
+  {
+    "question": "Is placement available?",
+    "answer": "Yes, the college has a placement cell and companies visit for recruitment.",
+    "variations": [
+      "Placement hundi hai",
+      "Companies visit",
+      "Placement kiven hundi hai"
+    ]
+  },
+  {
+    "question": "What facilities are available?",
+    "answer": "The college provides library, labs, wifi, hostel, sports, and canteen facilities.",
+    "variations": [
+      "Facilities kya kya hain",
+      "List all facilities",
+      "College facilities batao"
+    ]
+  },
+  {
+    "question": "Which departments are there?",
+    "answer": "Departments include Computer Science, Commerce, and Arts.",
+    "variations": [
+      "Departments kaun kaun se hain",
+      "College departments list",
+      "Kehde departments ne"
+    ]
+  },
+  {
+    "question": "How is the faculty?",
+    "answer": "Faculty is well-qualified, experienced, and supportive.",
+    "variations": [
+      "Faculty kaisi hai",
+      "Teachers kiven ne",
+      "Faculty details batao"
+    ]
+  },
+  {
+    "question": "What is the phone number?",
+    "answer": "You can contact the college through the official website or administration office.",
+    "variations": [
+      "College contact number kya hai",
+      "Phone number batao",
+      "Kiven contact kariye college nu"
+    ]
+  },
+  {
+    "question": "What events are organized?",
+    "answer": "The college organizes cultural fests, seminars, and sports events.",
+    "variations": [
+      "College events kaun kaun se hote hain",
+      "Fest kab hota hai",
+      "Events hunde ne"
+    ]
+  },
+  {
+    "question": "What is the ranking of the college?",
+    "answer": "The college has a good reputation and ranking in the region.",
+    "variations": [
+      "College ranking kya hai",
+      "Ranking batao",
+      "Is college good"
+    ]
+  },
+  {
+    "question": "Is wifi available?",
+    "answer": "Yes, the campus has wifi and internet facility.",
+    "variations": [
+      "Wifi hai",
+      "Internet facility hai",
+      "Wifi hai college mein"
+    ]
+  },
+  {
+    "question": "Is library available?",
+    "answer": "Yes, the college has a well-equipped library with many books.",
+    "variations": [
+      "Library hai",
+      "Books available ne",
+      "Library hai kya"
+    ]
+  },
+  {
+    "question": "Is canteen available?",
+    "answer": "Yes, canteen and food facilities are available.",
+    "variations": [
+      "Canteen hai",
+      "Food facility hai",
+      "Mess hai kya"
+    ]
+  },
+  {
+    "question": "Are labs available?",
+    "answer": "Yes, modern computer labs are available.",
+    "variations": [
+      "Labs hunde ne",
+      "Computer lab hai",
+      "Lab facility hai kya"
+    ]
+  },
+  {
+    "question": "Is medical facility available?",
+    "answer": "Basic first-aid and medical support is available.",
+    "variations": [
+      "Medical help hai",
+      "Emergency facility hai",
+      "Medical facility hai kya"
+    ]
+  },
+  {
+    "question": "What courses are offered in the college?",
+    "variations": ["courses?", "what courses are available", "programs offered", "which courses can i study"],
+    "answer": "The college offers courses in Arts, Commerce, Science, Computer Applications, and Management including BA, BSc, BCom, BCA, BBA, MBA, MCA, MSc."
+  },
+  {
+    "question": "What is the fee structure of the college?",
+    "variations": ["fees?", "how much fees", "tell me fees", "fee details", "what is college fees"],
+    "answer": "Fees vary by course. It ranges from around ₹7,400 to ₹4.2 lakhs depending on the program."
+  },
+  {
+    "question": "What is the fee for BSc Agriculture?",
+    "variations": ["bsc agriculture fees", "fees for agriculture course", "agriculture course fees"],
+    "answer": "The total fee for BSc Agriculture is approximately ₹2.45 lakh for 4 years."
+  },
+  {
+    "question": "What is the duration of undergraduate courses?",
+    "variations": ["ug duration", "how long is bachelor course", "duration of ba bsc bcom", "how many years is ug"],
+    "answer": "Most undergraduate courses like BA, BSc, BCom, BCA and BBA are of 3 years duration."
+  },
+  {
+    "question": "What is the duration of postgraduate courses?",
+    "variations": ["pg duration", "how long is masters course", "duration of mba mca msc"],
+    "answer": "Postgraduate courses like MSc, MBA, MCA are usually 2 years long."
+  },
+  {
+    "question": "What is the admission process?",
+    "variations": ["how to take admission", "admission procedure", "how can i apply", "steps for admission"],
+    "answer": "Students need to apply through the college admission form and meet eligibility criteria based on previous qualifications."
+  },
+  {
+    "question": "What is the eligibility for admission?",
+    "variations": ["eligibility criteria", "who can apply", "admission eligibility", "requirements for admission"],
+    "answer": "For UG courses, students must have passed 10+2. For PG courses, a relevant bachelor's degree is required."
+  },
+  {
+    "question": "Does the college provide hostel facility?",
+    "variations": ["hostel available?", "is hostel there", "hostel facility", "accommodation available"],
+    "answer": "Yes, hostel facilities are available for students with separate arrangements for girls."
+  },
+  {
+    "question": "What is the hostel fee?",
+    "variations": ["hostel charges", "hostel cost", "how much hostel fees"],
+    "answer": "The hostel fee is approximately ₹25,000 per year and mess charges are around ₹2,400 per month."
+  },
+  {
+    "question": "What facilities are available in hostel?",
+    "variations": ["hostel facilities", "what is in hostel", "hostel rooms details"],
+    "answer": "Hostel rooms include bed, table, chair, almirah and access to study rooms and security."
+  },
+  {
+    "question": "Does the college provide transport facility?",
+    "variations": ["transport available?", "bus facility", "college transport", "is there bus service"],
+    "answer": "Yes, the college provides transport facilities including buses and cabs."
+  },
+  {
+    "question": "What facilities are available on campus?",
+    "variations": ["campus facilities", "what facilities does college have", "infrastructure details"],
+    "answer": "The campus has library, computer labs, Wi-Fi, sports facilities, gym, seminar halls and medical facilities."
+  },
+  {
+    "question": "Does the college provide scholarships?",
+    "variations": ["scholarship available?", "financial aid", "any scholarships", "fee concession"],
+    "answer": "Yes, scholarships are provided to deserving and financially weak students."
+  },
+  {
+    "question": "Is there a library in the college?",
+    "variations": ["library available?", "does college have library", "library facility"],
+    "answer": "Yes, the college has a well-equipped library with academic resources."
+  },
+  {
+    "question": "Does the college have placement opportunities?",
+    "variations": ["placements?", "job opportunities", "placement support", "campus placement"],
+    "answer": "Yes, the college provides placement opportunities and training support for students."
+  },
+  {
+    "question": "Are there extracurricular activities?",
+    "variations": ["activities?", "sports and cultural activities", "events in college"],
+    "answer": "Yes, the college organizes sports, cultural events and other extracurricular activities."
+  },
+  {
+    "question": "What is the location of the college?",
+    "variations": ["where is college located", "college location", "address of college"],
+    "answer": "The college is located in Fatehgarh Sahib, Punjab."
+  },
+  {
+    "question": "Is Wi-Fi available in the campus?",
+    "variations": ["wifi available?", "internet facility", "does campus have wifi"],
+    "answer": "Yes, high-speed internet is available on campus."
+  },
+  {
+    "question": "Does the college have medical facilities?",
+    "variations": ["medical facility?", "health services", "doctor available"],
+    "answer": "Yes, basic medical facilities are available for students."
+  },
+  {
+    "question": "Is the college good for studies?",
+    "variations": ["is this college good", "college review", "should i join this college"],
+    "answer": "The college is NAAC accredited and offers quality education with good infrastructure."
+  }
+]
